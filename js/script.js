@@ -130,8 +130,8 @@ document.querySelectorAll("[data-carrossel]").forEach((root) => {
 });
 
 // ---------- mapa do Google incorporado ----------
-// Dentro do Claude a página roda numa moldura que bloqueia o Google Maps; lá fica o mapa desenhado.
-// No site publicado (Netlify etc.) entra o mapa real, com o alfinete no consultório.
+// Se a página estiver aberta dentro de outra (moldura/iframe), o Google Maps não carrega; nesse caso fica o mapa desenhado.
+// Aberta normalmente, entra o mapa real, com o alfinete no consultório.
 if (window.top === window.self) {
   const desenho = document.querySelector("a.mapa");
   const real = document.createElement("div");
