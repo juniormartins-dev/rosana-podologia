@@ -158,7 +158,9 @@ let contatoNaTela = false;
 new IntersectionObserver(([e]) => { contatoNaTela = e.isIntersecting; if (contatoNaTela) fecharBalao(); }, { threshold: 0.2 })
   .observe(document.getElementById("contato"));
 // abre sozinho uma vez, alguns segundos depois de entrar no site
-setTimeout(() => { if (!fechadoPelaPessoa && !contatoNaTela) abrirBalao(); }, 2500);
+// abre sozinho só em telas maiores (computador); no celular começa fechado, só com o botão redondo
+const telaGrande = window.matchMedia("(min-width: 768px)").matches;
+if (telaGrande) setTimeout(() => { if (!fechadoPelaPessoa && !contatoNaTela) abrirBalao(); }, 2500);
 
 // copiar telefone
 const btnCopiar = document.getElementById("copiar");
